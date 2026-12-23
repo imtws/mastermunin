@@ -1,0 +1,19 @@
+# 개발 서버 자동 기동 (운영용 아님. 운영은 Apache/PHP-FPM, README 참고)
+#   화면 :8082   모의 Munin 127.0.0.1:8083   수집 5분마다 (dev-server.sh가 함께 돌린다)
+# 설치: cp tests/systemd/mastermunin-dev.service /etc/systemd/system/ && systemctl daemon-reload
+#       systemctl enable --now mastermunin-dev.service
+[Unit]
+Description=MasterMunin dev server (console :8082, mock munin :8083)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mastermunin
+ExecStart=/opt/mastermunin/tests/dev-server.sh serve
+Restart=always
+RestartSec=3
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target
